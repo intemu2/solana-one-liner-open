@@ -28,6 +28,8 @@ def problems(text):
         return found
     if not text.strip():
         found.append("line is empty or only whitespace")
+    if text != text.strip():
+        found.append("line has leading or trailing whitespace")
     if "\n" in text or "\r" in text:
         found.append("line contains a newline")
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
